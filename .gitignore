@@ -1,0 +1,16 @@
+# Güvenlik: API anahtarları ve gizli şifreler 
+.env
+
+#Python: Gereksiz çalışma dosyaları
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# İşletim Sistemi: Mac ve Windows'un oluşturduğu gereksiz sistem dosyaları
+.DS_Store
+Thumbs.db
+
+# Sanal Oram: Eğer venv kullanıyorsan kütüphane dosyaları
+venv/
+.venv/
