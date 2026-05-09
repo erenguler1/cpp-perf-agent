@@ -57,5 +57,5 @@ print("=" * 50)
 # Severity accuracy: 4/5 Test 4'te severity farkı 
 # False positive rate: 1/5 Test 5'te ekstra (yanlış olabilecek) bulgu
 # Beklenen ve bulunan type çıktılarını da ekledikten sonra diğer testimde model test 5 için de doğru sonucu verdi
-
-
+# Her testin sonuna testi geçip geçmediğine dair ibare eklendi.
+# En sonunda Eval Raporu oluşturuldu.
