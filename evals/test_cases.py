@@ -2,7 +2,7 @@ TEST_CASES = [
     {
         "id": 1,
         "name": "Vector by-value parameter",
-        "code": "void process(std::vector<int> v) { ... }",
+        "code_file": "examples/01_vector_by_value.cpp",
         "expected_issues": [
             {
                 "type": "unnecessary_copy",
@@ -13,7 +13,7 @@ TEST_CASES = [
     {
         "id": 2,
         "name": "Memory leak with new",
-        "code": "int* p = new int(5); /* unutulmuş delete */",
+        "code_file": "examples/02_memory_leak.cpp",
         "expected_issues": [
             {   "type": "memory_leak",
                 "severity": "high"
@@ -23,7 +23,7 @@ TEST_CASES = [
     {
         "id": 3,
         "name": "Different Inefficient algorithm",
-        "code": "std::vector<int> v;for(int i = 0; i < 1000000; i++) {v.push_back(i);}",
+        "code_file": "examples/03_inefficient_loop.cpp",
         "expected_issues": [
             {
                 "type": "inefficient_algorithm",
@@ -34,7 +34,7 @@ TEST_CASES = [
     {
         "id": 4,
         "name": "Range-based for loop",
-        "code": "std::vector<std::string> names = {\"Eren\", \"Zeynep\"}; for(auto x : names) { /* x kopyalanıyor */ }",
+        "code_file": "examples/04_range_for.cpp",
         "expected_issues": [
             {
                 "type": "unnecessary_copy",
@@ -45,7 +45,7 @@ TEST_CASES = [
     {
         "id": 5,
         "name": "Early return",
-        "code" : "int* p = new int(-5); if(*p < 0) return; delete p;",
+        "code_file": "examples/05_early_return.cpp",
         "expected_issues": [
             {
                 "type": "memory_leak",
@@ -55,3 +55,7 @@ TEST_CASES = [
     }
 
 ]
+
+# Gerçek C++ kodları yüzlerce satırdan oluşur. 
+# Ayrıca VS Code Python dosyasında C++ kodunu sadece bir string olarak görür. 
+# Bunun için kod her birinin kodunu oraya yazmak yerine her kodu cpp dosyası olarak tutup o cpp dosyasının path'ini verdim.

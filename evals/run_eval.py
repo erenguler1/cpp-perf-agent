@@ -14,10 +14,15 @@ for test in TEST_CASES:
     # Header
     print("=" * 50)
     print(f"Test {test['id']}: {test['name']}")
-    print(f"Kod: {test['code']}")
     
     # Ajan Çağırılması
-    soru = f"Aşağıdaki C++ kodunda hangi iyileştiremeleri yapılabilir?\n\n{test['code']}"
+
+    with open(test["code_file"],"r") as g:
+        cpp_kodu = g.read()
+    soru = f"Aşağıdaki C++ kodunda hangi iyileştiremeleri yapılabilir?\n\n{cpp_kodu}"
+    
+    print(f"Kod: {cpp_kodu}")
+
     ham_cevap = ask_agent(soru)
     temiz_cevap = clean_json_response(ham_cevap) 
     veri = json.loads(temiz_cevap)
@@ -59,3 +64,4 @@ print("=" * 50)
 # Beklenen ve bulunan type çıktılarını da ekledikten sonra diğer testimde model test 5 için de doğru sonucu verdi
 # Her testin sonuna testi geçip geçmediğine dair ibare eklendi.
 # En sonunda Eval Raporu oluşturuldu.
+# Daha sonra dosya okuma işlemi gerçekleştirildi. 
