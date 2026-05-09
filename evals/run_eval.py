@@ -9,6 +9,7 @@ from test_cases import TEST_CASES
 from agent import ask_agent, clean_json_response
 
 gecen_sayisi=0
+toplam_maliyet = 0.0
 
 for test in TEST_CASES:
     # Header
@@ -23,7 +24,8 @@ for test in TEST_CASES:
     
     print(f"Kod: {cpp_kodu}")
 
-    ham_cevap = ask_agent(soru)
+    ham_cevap,maliyet = ask_agent(soru)
+    toplam_maliyet += maliyet
     temiz_cevap = clean_json_response(ham_cevap) 
     veri = json.loads(temiz_cevap)
     
@@ -55,8 +57,10 @@ print(f"Toplam Test: {len(TEST_CASES)}")
 print(f"Geçen Sayısı: {gecen_sayisi}")
 print(f"Kalan Sayısı: {len(TEST_CASES)-gecen_sayisi}")
 print(f"Accuracy: %{(100*gecen_sayisi)/len(TEST_CASES)}")
+print(f"Toplam Maliyet: ${toplam_maliyet:.5f}")
+print(f"Ortalama Maliyet/Test: ${toplam_maliyet/len(TEST_CASES):.5f}")
 print("=" * 50)
-    
+
     
 # İlk testimde Type accuracy: 5/5 Her test'te ajan doğru kategori buldu 
 # Severity accuracy: 4/5 Test 4'te severity farkı 
@@ -65,3 +69,4 @@ print("=" * 50)
 # Her testin sonuna testi geçip geçmediğine dair ibare eklendi.
 # En sonunda Eval Raporu oluşturuldu.
 # Daha sonra dosya okuma işlemi gerçekleştirildi. 
+# Eval Raporuna toplam maliyet ve ortalama maliyet/test eklendi.

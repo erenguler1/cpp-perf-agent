@@ -13,6 +13,7 @@ def log_usage(response):
     o_tokens = response.usage.output_tokens
     maliyet = (i_tokens * 1 / 1_000_000) + (o_tokens * 5 / 1_000_000)
     print(f"[USAGE] Input : {i_tokens} tokens | Output : {o_tokens} tokens | Cost : {maliyet}")
+    return maliyet
 
 
 def clean_json_response(text: str) -> str: #LLM çıktısındaki markdown bloklarını temizlemek için kullanılan fonksiyon
@@ -25,7 +26,7 @@ def clean_json_response(text: str) -> str: #LLM çıktısındaki markdown blokla
         text = text[:-3]
     return text
 
-def ask_agent(user_message: str) -> str:
+def ask_agent(user_message: str) -> tuple[str,float]:
     response = anthropic_client.messages.create( #API çağrısı
         model="claude-haiku-4-5-20251001",
         max_tokens=1024,
@@ -34,8 +35,8 @@ def ask_agent(user_message: str) -> str:
             {"role": "user", "content": user_message}
         ]
     )
-    log_usage(response)
-    return response.content[0].text
+    cost = log_usage(response)
+    return response.content[0].text,cost
 
 if __name__ == "__main__":
     test_kodu = """
