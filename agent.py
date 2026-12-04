@@ -39,14 +39,16 @@ def ask_agent(user_message: str) -> tuple[str,float]:
     return response.content[0].text,cost
 
 if __name__ == "__main__":
-    test_kodu = """
-    void islem(std::vector<int> v) {  
-    for(int i : v) std::cout << i;
-    }
-    """
+    import sys
+    if len(sys.argv) != 2:
+        print("Kullanım: python agent.py <dosya.cpp>")
+        sys.exit(1)
 
-    soru = f"Aşağıdaki C++ kodunda ne iyileştirilebilir?\n\n{test_kodu}"
-    ham_cevap = ask_agent(soru)
+    with open(sys.argv[1], "r") as f:
+        cpp_kodu = f.read()
+
+    soru = f"Aşağıdaki C++ kodunda ne iyileştirilebilir?\n\n{cpp_kodu}"
+    ham_cevap, _ = ask_agent(soru)   # ask_agent (cevap, maliyet) döndürüyor
     temiz_cevap = clean_json_response(ham_cevap)
     veri = json.loads(temiz_cevap)
     print("=" * 40)

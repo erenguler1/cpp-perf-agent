@@ -22,7 +22,7 @@ Sadece 3 kategoriye odaklan:
    "total_issues":<integer>
 }
 
-Hiç sorun bulamazsan: {"issues: [], "total_issues": 0} dön.
+Hiç sorun bulamazsan: {"issues": [], "total_issues": 0} dön.
 
 Sınırların:
 - Sadece C++ konularına cevap ver. Başka programlama dilleri veya C++ dışı konular sorulursa nazikçe yönlendir.

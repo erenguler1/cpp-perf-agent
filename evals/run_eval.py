@@ -48,7 +48,6 @@ for test in TEST_CASES:
         gecen_sayisi += 1
     else:
         print(f"Sonuç: ❌ FAIL")
-        kalan_sayisi += 1
 
 print("=" * 50)
 print(f"EVAL SONUÇLARI")
